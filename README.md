@@ -15,7 +15,7 @@
   <a href="https://tryhackme.com/p/4ltair">
     <img src="https://img.shields.io/badge/TRYHACKME-@4ltair-0a0a0a?style=flat-square&labelColor=121210&logo=tryhackme&logoColor=eeede8" alt="TryHackMe @4ltair" />
   </a>
-  <a href="https://profile.hackthebox.com/"><!-- Replace with your exact https://app.hackthebox.com/profile/<id> URL when ready -->
+  <a href="https://profile.hackthebox.com/profile/01a22138-7c17-73b8-9ba2-b6d94cf8f535">
     <img src="https://img.shields.io/badge/HACK_THE_BOX-Profile-0a0a0a?style=flat-square&labelColor=121210&logo=hackthebox&logoColor=eeede8" alt="Hack The Box Profile" />
   </a>
   <a href="https://github.com/cygnus25/security-writeups">
