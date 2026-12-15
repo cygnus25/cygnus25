@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dual-mode monochrome neofetch terminal SVGs with ASCII Artemis."""
+"""Generate dual-mode monochrome neofetch terminal SVGs with ASCII Altair."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
-ASCII_FILE = ASSETS_DIR / "artemis-ascii.txt"
+ASCII_FILE = ASSETS_DIR / "altair-ascii.txt"
 
 MONO_FONT = (
     "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "
@@ -105,7 +105,7 @@ def fetch_github_stats(username: str, token: str | None) -> tuple[str, str]:
         return f"github.com/{username} · live on GitHub", "2026-12-15 UTC"
 
 
-def build_artemis_svg_rows(ascii_art: str) -> tuple[str, int, int]:
+def build_ascii_svg_rows(ascii_art: str) -> tuple[str, int, int]:
     cell_w = 6
     cell_h = 10
     split_rows = ascii_art.rstrip("\n").split("\n")
@@ -129,7 +129,7 @@ def build_artemis_svg_rows(ascii_art: str) -> tuple[str, int, int]:
 def render_neofetch_svg(
     *,
     theme: str,
-    artemis_rows: str,
+    ascii_rows: str,
     num_rows: int,
     num_cols: int,
     github_summary: str,
@@ -138,19 +138,19 @@ def render_neofetch_svg(
     p = PALETTES[theme]
     esc = lambda s: html.escape(s, quote=False)
 
-    artemis_weight = ' font-weight="700"' if theme == "light" else ""
+    ascii_weight = ' font-weight="700"' if theme == "light" else ""
     scale = min(304 / (num_rows * 10), 276 / (num_cols * 6))
     tx = round(178 - (num_cols * 6 * scale) / 2, 1)
     ty = round(204 - (num_rows * 10 * scale) / 2, 1)
 
     rows = [
-        ("Location", "Auckland NZ", 108, False),
-        ("Focus", "SOC Triage · Web Recon · Blue Team", 129, False),
-        ("Platforms", "TryHackMe (@4ltair) · Hack The Box", 150, False),
-        ("Write-Ups", "8 published (Web · SOC · OSINT · AI)", 171, False),
-        ("Live Site", "cygnus25.github.io/security-writeups", 192, False),
+        ("Alias", "yser · 4ltair", 108, False),
+        ("Location", "Auckland NZ", 129, False),
+        ("Focus", "SOC Triage · Web Recon · Blue Team", 150, False),
+        ("Platforms", "TryHackMe (@4ltair) · Hack The Box", 171, False),
+        ("Archive", "cygnus25.github.io/security-writeups", 192, False),
         ("Domains", "SIEM · Alert Triage · AppSec · OSINT", 225, False),
-        ("Tooling", "gobuster · ffuf · DevTools · Python · PS", 246, False),
+        ("Arsenal", "gobuster · ffuf · DevTools · Python · PS", 246, False),
         ("Standards", "OWASP Top 10 · MITRE ATT&CK · NIST 800-61", 267, False),
         ("GitHub", github_summary, 300, True),
         ("Synced", synced_str, 321, True),
@@ -169,16 +169,16 @@ def render_neofetch_svg(
         for i, color in enumerate(p["swatches"])
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-label="yser neofetch monochrome terminal profile">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-label="4ltair monochrome neofetch terminal profile">
   <rect x="0.5" y="0.5" width="959" height="379" fill="{p['bg']}" stroke="{p['border']}" />
   <rect x="1" y="1" width="958" height="31" fill="{p['header']}" />
   <line x1="1" y1="32.5" x2="959" y2="32.5" stroke="{p['border']}" stroke-width="1" />
   <g font-family="{MONO_FONT}" font-size="11">
-    <text x="20" y="20" fill="{p['muted']}">yser@auckland: ~</text>
-    <text x="940" y="20" text-anchor="end" fill="{p['faint']}">neofetch --monochrome</text>
+    <text x="20" y="20" fill="{p['muted']}">4ltair@animus: ~</text>
+    <text x="940" y="20" text-anchor="end" fill="{p['faint']}">animus-fetch --monochrome</text>
   </g>
-  <g transform="translate({tx}, {ty}) scale({scale:.4f})" fill="{p['ink']}" font-family="{MONO_FONT}" font-size="10"{artemis_weight} text-anchor="middle">
-{artemis_rows}
+  <g transform="translate({tx}, {ty}) scale({scale:.4f})" fill="{p['ink']}" font-family="{MONO_FONT}" font-size="10"{ascii_weight} text-anchor="middle">
+{ascii_rows}
   </g>
   <g font-family="{MONO_FONT}" font-size="13">
     <text x="368" y="70" font-size="15" font-weight="700" fill="{p['ink']}">yser@auckland</text>
@@ -193,7 +193,7 @@ def render_neofetch_svg(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render neofetch ASCII Artemis SVGs.")
+    parser = argparse.ArgumentParser(description="Render neofetch ASCII Altair SVGs.")
     parser.add_argument(
         "--fetch",
         action="store_true",
@@ -210,13 +210,13 @@ def main() -> None:
         synced_str = "2026-12-15 UTC"
 
     ascii_art = ASCII_FILE.read_text(encoding="utf-8")
-    artemis_rows, num_rows, num_cols = build_artemis_svg_rows(ascii_art)
+    ascii_rows, num_rows, num_cols = build_ascii_svg_rows(ascii_art)
 
     for theme in ("dark", "light"):
         out_path = ASSETS_DIR / f"neofetch-{theme}.svg"
         svg_text = render_neofetch_svg(
             theme=theme,
-            artemis_rows=artemis_rows,
+            ascii_rows=ascii_rows,
             num_rows=num_rows,
             num_cols=num_cols,
             github_summary=github_summary,

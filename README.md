@@ -3,7 +3,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/neofetch-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="assets/neofetch-light.svg" />
-      <img alt="yser@auckland — Networks & Cybersecurity neofetch terminal card" src="assets/neofetch-dark.svg" width="960" />
+      <img alt="yser / 4ltair — monochrome Animus neofetch profile card" src="assets/neofetch-dark.svg" width="960" />
     </picture>
   </a>
 </p>
@@ -21,6 +21,10 @@
   <a href="https://github.com/cygnus25/security-writeups">
     <img src="https://img.shields.io/badge/WRITE--UPS-security--writeups-0a0a0a?style=flat-square&labelColor=121210" alt="security-writeups repository" />
   </a>
+</p>
+
+<p align="center">
+  <sub><i>Work in the dark, document for the light — offensive labs paired with blue-team detection.</i></sub>
 </p>
 
 ---
