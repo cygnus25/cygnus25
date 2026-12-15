@@ -33,19 +33,27 @@
 
 | Project / Write-Up | Problem | Action | Outcome |
 | :--- | :--- | :--- | :--- |
-| **[security-writeups](https://github.com/cygnus25/security-writeups)** | Walkthroughs rarely show defender impact alongside exploitation | Built an Obsidian-to-GitHub sync pipeline + monochrome [GitHub Pages site](https://cygnus25.github.io/security-writeups/) with automatic flag redaction | 8 published TryHackMe notes pairing attack paths with SOC detection rules |
+| **[security-writeups](https://github.com/cygnus25/security-writeups)** *(Seq 01)* | Walkthroughs rarely show defender impact alongside exploitation | Built an Obsidian-to-GitHub sync pipeline + monochrome [GitHub Pages site](https://cygnus25.github.io/security-writeups/) with automatic flag redaction | 8 published TryHackMe notes pairing attack paths with SOC detection rules |
 | **[Wareville Watch (SOC & SIEM)](https://cygnus25.github.io/security-writeups/#soc-blue-team/thm-wareville-watch)** | Town blackout triggers noisy alerts across host and network log sources | Correlated SIEM timelines, closed benign scheduled checks, and isolated an unapproved outbound lead | Escalated `GRID-TRAIN-01` via an evidence-only L1 shift hand-off (NIST SP 800-61) |
 | **[Wareville Incident Review Portal](https://cygnus25.github.io/security-writeups/#web/thm-wareville-incident-review-portal)** | Token-issuance workflow passes sequential checks but fails under concurrency | Fired parallel `POST` requests with Python `ThreadPoolExecutor` to expose a TOCTOU window | Documented atomic conditional updates, row locking, and `UNIQUE` constraints (`CWE-367`) |
 | **[Hidden Deep Into My Heart](https://cygnus25.github.io/security-writeups/#web/thm-hidden-deep-into-my-heart)** | Root web scan stalls after finding `/robots.txt` and an empty route | Audited `robots.txt` comments for credentials and ran recursive `gobuster` enumeration | Uncovered `/administrator`, verified access (`CWE-522`), and mapped `404`-spike alerts |
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cygnus25/cygnus25/output/animus-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/cygnus25/cygnus25/output/animus-snake-light.svg" />
+    <img alt="Monochrome contribution grid animation" src="https://raw.githubusercontent.com/cygnus25/cygnus25/output/animus-snake-dark.svg" />
+  </picture>
+</p>
 
 ---
 
 ### Defensive Workbenches *(Local / Preparing for Release)*
 
-- **`soc-alert-triage-workbench`** — Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.
-- **`phishing-analysis-workbench`** — Email header authentication checks (SPF, DKIM, DMARC), IOC extraction, and attachment triage.
-- **`ad-attack-path-lab`** — Active Directory account lifecycle operations, permission auditing, and Windows AD security fundamentals.
-- **`noc-fault-triage-lab`** — Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.
+- **Sequence 02 — `soc-alert-triage-workbench`** — Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.
+- **Sequence 03 — `phishing-analysis-workbench`** — Email header authentication checks (SPF, DKIM, DMARC), IOC extraction, and attachment triage.
+- **Sequence 04 — `ad-attack-path-lab`** — Active Directory account lifecycle operations, permission auditing, and Windows AD security fundamentals.
+- **Sequence 05 — `noc-fault-triage-lab`** — Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.
 
 ---
 

@@ -1,0 +1,35 @@
+name: Generate Animus Contribution Snake
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/neofetch-*.svg"
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Generate monochrome contribution snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/animus-snake-dark.svg?color_snake=#eeede8&color_dots=#161614,#333330,#5e5d58,#9b9a94,#eeede8
+            dist/animus-snake-light.svg?color_snake=#121210&color_dots=#e8e7e0,#c3c2b8,#86857d,#4c4b46,#121210
+
+      - name: Push snake SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
