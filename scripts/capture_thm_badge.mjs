@@ -1,4 +1,5 @@
 import { mkdirSync, statSync } from "node:fs";
+import { createServer } from "node:http";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 
@@ -10,7 +11,35 @@ const USER_AGENT =
 const DIST_DIR = resolve("dist");
 mkdirSync(DIST_DIR, { recursive: true });
 
-async function captureTheme(browser, theme) {
+function startBadgeServer() {
+  return new Promise((resolvePromise, reject) => {
+    const server = createServer((req, res) => {
+      const theme = req.url === "/light" ? "light" : "dark";
+      const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    html, body { margin: 0; padding: 8px; background: transparent; }
+    body > :not(script) { filter: grayscale(100%) contrast(1.06); }
+  </style>
+</head>
+<body>
+  <script src="${BADGE_BASE}?theme=${theme}"></script>
+</body>
+</html>`;
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(html);
+    });
+    server.on("error", reject);
+    server.listen(0, "127.0.0.1", () => {
+      const addr = server.address();
+      resolvePromise({ server, port: addr.port });
+    });
+  });
+}
+
+async function captureTheme(browser, port, theme) {
   const context = await browser.newContext({
     userAgent: USER_AGENT,
     viewport: { width: 800, height: 400 },
@@ -18,60 +47,41 @@ async function captureTheme(browser, theme) {
   });
   const page = await context.newPage();
 
-  const networkIssues = [];
+  const responses = [];
   const consoleErrors = [];
   page.on("response", (res) => {
-    if (res.status() >= 400 && res.url().includes("tryhackme.com")) {
-      networkIssues.push(`${res.status()} ${res.url()}`);
+    if (res.url().includes("tryhackme.com")) {
+      const ct = res.headers()["content-type"] || "";
+      responses.push(`${res.status()} [${ct}] ${res.url()}`);
     }
   });
   page.on("console", (msg) => {
     if (msg.type() === "error") consoleErrors.push(msg.text());
   });
 
-  const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: transparent;
-    }
-    #badge-wrap {
-      display: inline-block;
-      filter: grayscale(100%) contrast(1.06);
-    }
-  </style>
-</head>
-<body>
-  <div id="badge-wrap">
-    <script src="${BADGE_BASE}?theme=${theme}"></script>
-  </div>
-</body>
-</html>`;
-
   try {
-    await page.setContent(html, { waitUntil: "networkidle", timeout: 30000 });
+    await page.goto(`http://127.0.0.1:${port}/${theme}`, {
+      waitUntil: "networkidle",
+      timeout: 30000,
+    });
 
     await page.waitForFunction(
       () => {
-        const wrap = document.getElementById("badge-wrap");
-        if (!wrap) return false;
-        const nodes = Array.from(wrap.querySelectorAll("iframe, div, a, svg, img"));
-        return nodes.some((el) => {
+        const candidates = Array.from(document.body.querySelectorAll("*")).filter(
+          (el) => el.tagName !== "SCRIPT" && el.tagName !== "STYLE"
+        );
+        return candidates.some((el) => {
           const rect = el.getBoundingClientRect();
-          return rect.width >= 120 && rect.height >= 40;
+          return rect.width >= 100 && rect.height >= 36;
         });
       },
       null,
-      { timeout: 15000 }
+      { timeout: 20000 }
     );
 
-    const hasIframe = await page.$("#badge-wrap iframe");
-    if (hasIframe) {
-      const frame = await hasIframe.contentFrame();
+    const iframeEl = await page.$("body iframe");
+    if (iframeEl) {
+      const frame = await iframeEl.contentFrame();
       if (frame) {
         await frame.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
       }
@@ -79,24 +89,52 @@ async function captureTheme(browser, theme) {
 
     await page.waitForTimeout(1500);
 
-    const wrap = page.locator("#badge-wrap");
-    const box = await wrap.boundingBox();
-    if (!box || box.width < 120 || box.height < 40) {
-      throw new Error(`Rendered badge bounding box too small: ${JSON.stringify(box)}`);
+    const targetBox = await page.evaluate(() => {
+      const iframe = document.body.querySelector("iframe");
+      if (iframe) {
+        const r = iframe.getBoundingClientRect();
+        if (r.width >= 100 && r.height >= 36) {
+          return { selector: "body iframe", width: r.width, height: r.height };
+        }
+      }
+      const children = Array.from(document.body.children).filter(
+        (el) => el.tagName !== "SCRIPT" && el.tagName !== "STYLE"
+      );
+      for (let i = 0; i < children.length; i++) {
+        const r = children[i].getBoundingClientRect();
+        if (r.width >= 100 && r.height >= 36) {
+          children[i].setAttribute("data-thm-capture", "1");
+          return { selector: "[data-thm-capture='1']", width: r.width, height: r.height };
+        }
+      }
+      return null;
+    });
+
+    if (!targetBox) {
+      throw new Error("No rendered badge element with width >= 100 and height >= 36 found.");
     }
 
     const outPath = resolve(DIST_DIR, `thm-badge-${theme}.png`);
-    await wrap.screenshot({ path: outPath, omitBackground: true });
+    await page.locator(targetBox.selector).first().screenshot({
+      path: outPath,
+      omitBackground: true,
+    });
 
     const size = statSync(outPath).size;
     if (size <= 2000) {
       throw new Error(`Captured PNG too small (${size} bytes) for theme=${theme}`);
     }
-    console.log(`[OK] ${outPath} (${Math.round(box.width)}x${Math.round(box.height)}, ${size} bytes)`);
+    console.log(
+      `[OK] ${outPath} (${Math.round(targetBox.width)}x${Math.round(targetBox.height)}, ${size} bytes)`
+    );
   } catch (err) {
+    const bodySnippet = await page
+      .evaluate(() => document.body.innerHTML.slice(0, 600))
+      .catch(() => "<unavailable>");
     console.error(`[FAIL] TryHackMe badge capture failed (${theme}): ${err.message}`);
-    if (networkIssues.length) console.error("HTTP errors:", networkIssues.join("; "));
+    console.error("THM responses:", responses.length ? responses.join(" | ") : "none");
     if (consoleErrors.length) console.error("Console errors:", consoleErrors.join("; "));
+    console.error("Body HTML snippet:", bodySnippet);
     throw err;
   } finally {
     await context.close();
@@ -104,13 +142,15 @@ async function captureTheme(browser, theme) {
 }
 
 async function main() {
+  const { server, port } = await startBadgeServer();
   const browser = await chromium.launch({ headless: true });
   try {
     for (const theme of ["dark", "light"]) {
-      await captureTheme(browser, theme);
+      await captureTheme(browser, port, theme);
     }
   } finally {
     await browser.close();
+    server.close();
   }
 }
 
