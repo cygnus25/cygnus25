@@ -27,6 +27,16 @@
   <sub><i>Work in the dark, document for the light — offensive labs paired with blue-team detection.</i></sub>
 </p>
 
+<p align="center">
+  <a href="https://tryhackme.com/p/4ltair">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/cygnus25/cygnus25/thm-badge/thm-badge-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/cygnus25/cygnus25/thm-badge/thm-badge-light.png" />
+      <img alt="TryHackMe live profile badge for 4ltair" src="https://raw.githubusercontent.com/cygnus25/cygnus25/thm-badge/thm-badge-dark.png" width="360" />
+    </picture>
+  </a>
+</p>
+
 ---
 
 ### Featured Case Studies
