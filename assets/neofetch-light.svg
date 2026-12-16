@@ -82,8 +82,8 @@
     <text x="492" y="150" fill="#52514c">SOC Triage · Web Recon · Blue Team</text>
     <text x="368" y="171" font-weight="700" fill="#121210">Platforms</text>
     <text x="492" y="171" fill="#52514c">TryHackMe (@4ltair) · Hack The Box</text>
-    <text x="368" y="192" font-weight="700" fill="#121210">Archive</text>
-    <text x="492" y="192" fill="#52514c">cygnus25.github.io/security-writeups</text>
+    <text x="368" y="192" font-weight="700" fill="#121210">Portfolio</text>
+    <text x="492" y="192" fill="#52514c">yser-portfolio.pages.dev</text>
     <text x="368" y="225" font-weight="700" fill="#121210">Domains</text>
     <text x="492" y="225" fill="#52514c">SIEM · Alert Triage · AppSec · OSINT</text>
     <text x="368" y="246" font-weight="700" fill="#121210">Arsenal</text>
@@ -93,7 +93,7 @@
     <text x="368" y="300" font-weight="700" fill="#121210">GitHub</text>
     <text x="492" y="300" fill="#787770">6 public repos · 0 stars</text>
     <text x="368" y="321" font-weight="700" fill="#121210">Synced</text>
-    <text x="492" y="321" fill="#787770">2026-12-15 UTC</text>
+    <text x="492" y="321" fill="#787770">2026-12-16 UTC</text>
   </g>
   <g>
     <rect x="368" y="342" width="24" height="12" fill="#121210" />

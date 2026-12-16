@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://cygnus25.github.io/security-writeups/">
+  <a href="https://yser-portfolio.pages.dev">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/neofetch-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="assets/neofetch-light.svg" />
@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://cygnus25.github.io/security-writeups/">
-    <img src="https://img.shields.io/badge/LIVE_PORTFOLIO-cygnus25.github.io-0a0a0a?style=flat-square&labelColor=121210" alt="Live Portfolio" />
+  <a href="https://yser-portfolio.pages.dev">
+    <img src="https://img.shields.io/badge/LIVE_PORTFOLIO-yser--portfolio.pages.dev-0a0a0a?style=flat-square&labelColor=121210" alt="Live Portfolio" />
   </a>
   <a href="https://tryhackme.com/p/4ltair">
     <img src="https://img.shields.io/badge/TRYHACKME-@4ltair-0a0a0a?style=flat-square&labelColor=121210&logo=tryhackme&logoColor=eeede8" alt="TryHackMe @4ltair" />

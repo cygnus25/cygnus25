@@ -148,7 +148,7 @@ def render_neofetch_svg(
         ("Location", "Auckland NZ", 129, False),
         ("Focus", "SOC Triage · Web Recon · Blue Team", 150, False),
         ("Platforms", "TryHackMe (@4ltair) · Hack The Box", 171, False),
-        ("Archive", "cygnus25.github.io/security-writeups", 192, False),
+        ("Portfolio", "yser-portfolio.pages.dev", 192, False),
         ("Domains", "SIEM · Alert Triage · AppSec · OSINT", 225, False),
         ("Arsenal", "gobuster · ffuf · DevTools · Python · PS", 246, False),
         ("Standards", "OWASP Top 10 · MITRE ATT&CK · NIST 800-61", 267, False),
