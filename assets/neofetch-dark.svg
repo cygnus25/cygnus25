@@ -79,19 +79,19 @@
     <text x="368" y="129" font-weight="700" fill="#eeede8">Location</text>
     <text x="492" y="129" fill="#9b9a94">Auckland NZ</text>
     <text x="368" y="150" font-weight="700" fill="#eeede8">Focus</text>
-    <text x="492" y="150" fill="#9b9a94">SOC Triage · Web Recon · Blue Team</text>
+    <text x="492" y="150" fill="#9b9a94">Purple Team · SOC &amp; Offensive Labs</text>
     <text x="368" y="171" font-weight="700" fill="#eeede8">Platforms</text>
     <text x="492" y="171" fill="#9b9a94">TryHackMe (@4ltair) · Hack The Box</text>
     <text x="368" y="192" font-weight="700" fill="#eeede8">Portfolio</text>
     <text x="492" y="192" fill="#9b9a94">yserculaste.pages.dev</text>
     <text x="368" y="225" font-weight="700" fill="#eeede8">Domains</text>
-    <text x="492" y="225" fill="#9b9a94">SIEM · Alert Triage · AppSec · OSINT</text>
+    <text x="492" y="225" fill="#9b9a94">SOC Triage · Web Exploitation · OSINT · AI</text>
     <text x="368" y="246" font-weight="700" fill="#eeede8">Arsenal</text>
-    <text x="492" y="246" fill="#9b9a94">gobuster · ffuf · DevTools · Python · PS</text>
+    <text x="492" y="246" fill="#9b9a94">gobuster · Burp · Wireshark · Python · PS</text>
     <text x="368" y="267" font-weight="700" fill="#eeede8">Standards</text>
     <text x="492" y="267" fill="#9b9a94">OWASP Top 10 · MITRE ATT&amp;CK · NIST 800-61</text>
     <text x="368" y="300" font-weight="700" fill="#eeede8">GitHub</text>
-    <text x="492" y="300" fill="#666560">6 public repos · 0 stars</text>
+    <text x="492" y="300" fill="#666560">github.com/cygnus25 · live on GitHub</text>
     <text x="368" y="321" font-weight="700" fill="#eeede8">Synced</text>
     <text x="492" y="321" fill="#666560">2026-12-16 UTC</text>
   </g>

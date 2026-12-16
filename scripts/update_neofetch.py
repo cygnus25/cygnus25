@@ -102,7 +102,7 @@ def fetch_github_stats(username: str, token: str | None) -> tuple[str, str]:
         return f"{public_repos} public {repo_word} · {stars} {star_word}", f"{today_utc} UTC"
     except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
         print(f"[WARN] GitHub API fetch skipped ({exc}); using offline fallback.")
-        return f"github.com/{username} · live on GitHub", "2026-12-15 UTC"
+        return f"github.com/{username} · live on GitHub", "2026-12-16 UTC"
 
 
 def build_ascii_svg_rows(ascii_art: str) -> tuple[str, int, int]:
@@ -146,11 +146,11 @@ def render_neofetch_svg(
     rows = [
         ("Alias", "yser · 4ltair", 108, False),
         ("Location", "Auckland NZ", 129, False),
-        ("Focus", "SOC Triage · Web Recon · Blue Team", 150, False),
+        ("Focus", "Purple Team · SOC & Offensive Labs", 150, False),
         ("Platforms", "TryHackMe (@4ltair) · Hack The Box", 171, False),
         ("Portfolio", "yserculaste.pages.dev", 192, False),
-        ("Domains", "SIEM · Alert Triage · AppSec · OSINT", 225, False),
-        ("Arsenal", "gobuster · ffuf · DevTools · Python · PS", 246, False),
+        ("Domains", "SOC Triage · Web Exploitation · OSINT · AI", 225, False),
+        ("Arsenal", "gobuster · Burp · Wireshark · Python · PS", 246, False),
         ("Standards", "OWASP Top 10 · MITRE ATT&CK · NIST 800-61", 267, False),
         ("GitHub", github_summary, 300, True),
         ("Synced", synced_str, 321, True),
@@ -207,7 +207,7 @@ def main() -> None:
         github_summary, synced_str = fetch_github_stats(args.username, token)
     else:
         github_summary = f"github.com/{args.username} · live on GitHub"
-        synced_str = "2026-12-15 UTC"
+        synced_str = "2026-12-16 UTC"
 
     ascii_art = ASCII_FILE.read_text(encoding="utf-8")
     ascii_rows, num_rows, num_cols = build_ascii_svg_rows(ascii_art)
