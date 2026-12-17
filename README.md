@@ -93,12 +93,13 @@
 
 ---
 
-### Defensive Workbenches *(Local / Preparing for Release)*
+### Defensive Workbenches
 
-- **Sequence 02 — `soc-alert-triage-workbench`** — Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.
-- **Sequence 03 — `phishing-analysis-workbench`** — Email header authentication checks (SPF, DKIM, DMARC), IOC extraction, and attachment triage.
-- **Sequence 04 — `ad-attack-path-lab`** — Active Directory account lifecycle operations, permission auditing, and Windows AD security fundamentals.
-- **Sequence 05 — `noc-fault-triage-lab`** — Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.
+- **Sequence 02 — [`soc-detection-casework-lab`](https://github.com/cygnus25/soc-detection-casework-lab)** *(Public)* — Real Windows EVTX detection lab: 5 Sigma v2 rules compiled via `pySigma` to Sentinel KQL, Splunk SPL, and Lucene, a `98.2%` false-positive tuning benchmark across 213 real EVTX records, and 5 NIST SP 800-61 case reports.
+- **Sequence 03 — [`phishing-analysis-workbench`](https://github.com/cygnus25/phishing-analysis-workbench)** *(Public)* — Offline Python stdlib `.eml` triage workbench for header auth checks (SPF, DKIM, DMARC), defanged URLs, attachment SHA-256 digests, and cautious verdicts across 170 automated checks.
+- **Sequence 04 — `soc-alert-triage-workbench`** *(Private)* — Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.
+- **Sequence 05 — `ad-attack-path-lab`** *(Local)* — Active Directory group-membership and delegated-control path planning lab.
+- **Sequence 06 — `noc-fault-triage-lab`** *(Private)* — Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.
 
 ---
 
