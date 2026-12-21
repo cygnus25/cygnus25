@@ -100,6 +100,7 @@
 - **Sequence 04 — `soc-alert-triage-workbench`** *(Private)* — Structured L1 alert investigation workflow, IOC enrichment checklist, and case prioritisation.
 - **Sequence 05 — `ad-attack-path-lab`** *(Local)* — Active Directory group-membership and delegated-control path planning lab.
 - **Sequence 06 — `noc-fault-triage-lab`** *(Private)* — Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.
+- **Sequence 07 — [`private-log-triage`](https://github.com/cygnus25/private-log-triage)** *(Public)* — Offline SOC log-triage benchmark across 6 open-weight LLMs (`3,840` calls on AMD Instinct MI300X, ROCm/Ollama): exposed `75%–85%` baseline log-embedded prompt-injection bypasses, lifted `qwen2.5:32b` to `99.3%` F1 / `0/20` bypass / `91.4%` MITRE match via delimiter hardening, and caught `is_maligious` schema typos (`triage.py` CLI included).
 
 ---
 
