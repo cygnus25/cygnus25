@@ -33,10 +33,10 @@
 
 | Project / Write-Up | Problem | Action | Outcome |
 | :--- | :--- | :--- | :--- |
-| **[The Codex](https://github.com/cygnus25/the-codex)** *(Seq 01)* | Walkthroughs rarely show defender impact alongside exploitation | Built an Obsidian-to-GitHub sync pipeline + monochrome [GitHub Pages site](https://cygnus25.github.io/the-codex/) with automatic flag redaction | Auto-synced purple-team field archive pairing offensive attack chains with SOC detection rules |
-| **[Wareville Watch (SOC & SIEM)](https://cygnus25.github.io/the-codex/#soc-blue-team/thm-wareville-watch)** | Town blackout triggers noisy alerts across host and network log sources | Correlated SIEM timelines, closed benign scheduled checks, and isolated an unapproved outbound lead | Escalated `GRID-TRAIN-01` via an evidence-only L1 shift hand-off (NIST SP 800-61) |
-| **[Wareville Incident Review Portal](https://cygnus25.github.io/the-codex/#web/thm-wareville-incident-review-portal)** | Token-issuance workflow passes sequential checks but fails under concurrency | Fired parallel `POST` requests with Python `ThreadPoolExecutor` to expose a TOCTOU window | Documented atomic conditional updates, row locking, and `UNIQUE` constraints (`CWE-367`) |
-| **[Hidden Deep Into My Heart](https://cygnus25.github.io/the-codex/#web/thm-hidden-deep-into-my-heart)** | Root web scan stalls after finding `/robots.txt` and an empty route | Audited `robots.txt` comments for credentials and ran recursive `gobuster` enumeration | Uncovered `/administrator`, verified access (`CWE-522`), and mapped `404`-spike alerts |
+| **[The Codex](https://github.com/cygnus25/the-codex)** *(Seq 01)* | Walkthroughs rarely show defender impact alongside exploitation | Built an Obsidian-to-GitHub sync pipeline + monochrome [GitHub Pages site](https://cygnus25.github.io/the-codex/) with automatic flag redaction | Auto-synced purple-team archive pairing offensive chains, SOC detections, and AMD MI300X benchmarks |
+| **[LoRA Shortcut Leak Postmortem](https://cygnus25.github.io/the-codex/#soc-blue-team/amd-lora-shortcut-leak-postmortem)** | `bfloat16` LoRA on `Qwen2.5-7B` hit a suspiciously clean `100.0%` F1 / `100.0%` MITRE exact | Audited prompts in `build_dataset.py`, stripped leaking `Source:` headers, and re-split `OTRF` by unseen `.zip` capture | Exposed a `60.6`-pt MITRE drop (`100.0%` → `39.4%`) and isolated a remaining Windows-vs-Linux format confounder |
+| **[Real-Data SOC Benchmarks (MI300X)](https://cygnus25.github.io/the-codex/#soc-blue-team/amd-soc-realdata-rocm)** | Synthetic-log LLM benchmarks hide real-world alert noise and schema drift | Benchmarked unquantized `Qwen2.5` (7B–72B) via vLLM on 5 public datasets (OTRF, EVTX, Loghub, SigmaHQ, SpamAssassin) | Showed synthetic `99.3%` F1 fell to `49.6%` on real single-line logs while `72B` hit `97.4%` F1 / `0/80` ham FPs |
+| **[Top of the Stairs (`CVE-2025-32463`)](https://cygnus25.github.io/the-codex/#web/thm-advent-of-cyber-day-21)** | Low-privileged `bandit-hunter` shell has zero sudoers permissions (`sudo -l` denied) | Enumerated `sudo 1.9.15p5`, staged a fake chroot `nsswitch.conf` + constructor `.so`, and triggered `sudo -R` | Escalated vertically to `uid=0` and documented patching to `sudo 1.9.17p1` |
 
 <p align="center">
   <picture>
@@ -93,7 +93,7 @@
 
 ---
 
-### Defensive Workbenches
+### Defensive Workbenches & AI-Security Labs
 
 - **Sequence 02 — [`soc-detection-casework-lab`](https://github.com/cygnus25/soc-detection-casework-lab)** *(Public)* — Real Windows EVTX detection lab: 5 Sigma v2 rules compiled via `pySigma` to Sentinel KQL, Splunk SPL, and Lucene, a `98.2%` false-positive tuning benchmark across 213 real EVTX records, and 5 NIST SP 800-61 case reports.
 - **Sequence 03 — [`phishing-analysis-workbench`](https://github.com/cygnus25/phishing-analysis-workbench)** *(Public)* — Offline Python stdlib `.eml` triage workbench for header auth checks (SPF, DKIM, DMARC), defanged URLs, attachment SHA-256 digests, and cautious verdicts across 170 automated checks.
@@ -101,6 +101,11 @@
 - **Sequence 05 — `ad-attack-path-lab`** *(Local)* — Active Directory group-membership and delegated-control path planning lab.
 - **Sequence 06 — `noc-fault-triage-lab`** *(Private)* — Baseline network traffic monitoring, log inspection, and disciplined escalation hand-offs.
 - **Sequence 07 — [`private-log-triage`](https://github.com/cygnus25/private-log-triage)** *(Public)* — Offline SOC log-triage benchmark across 6 open-weight LLMs (`3,840` calls on AMD Instinct MI300X, ROCm/Ollama): exposed `75%–85%` baseline log-embedded prompt-injection bypasses, lifted `qwen2.5:32b` to `99.3%` F1 / `0/20` bypass / `91.4%` MITRE match via delimiter hardening, and caught `is_maligious` schema typos (`triage.py` CLI included).
+- **Sequence 08 — [`soc-realdata-rocm`](https://github.com/cygnus25/soc-realdata-rocm)** *(Public)* — Zero-synthetic SOC benchmarks (OTRF, EVTX-ATTACK-SAMPLES, Loghub, SigmaHQ, SpamAssassin) on AMD Instinct MI300X (`ROCm 10.2` + `vLLM`).
+- **Sequence 09 — [`log-triage-lora-rocm`](https://github.com/cygnus25/log-triage-lora-rocm)** *(Public)* — Native `bfloat16` LoRA fine-tuning pipeline for `Qwen2.5-7B-Instruct` on real Loghub + OTRF security telemetry with leakage audit (`100.0%` → `39.4%` MITRE exact after stripping `Source:` and splitting by `.zip`).
+- **Sequence 10 — [`sigma-rlvr-rocm`](https://github.com/cygnus25/sigma-rlvr-rocm)** *(Public)* — Verifiable-reward GRPO/RLVR post-training for Sigma detection rules on real Windows telemetry (`MI300X` / `ROCm 10.2`).
+- **Sequence 11 — [`sigma-rocm-bench`](https://github.com/cygnus25/sigma-rocm-bench) · [`phish-triage-rocm`](https://github.com/cygnus25/phish-triage-rocm) · [`sigma-copilot-local`](https://github.com/cygnus25/sigma-copilot-local)** *(Public)* — Execution-verified Sigma YAML rule tuning, offline `.eml` hybrid phishing triage, and local Ollama + `pySigma` CLI detection copilot.
+- **Sequence 12 — [`helpdesk-diagnostics-toolkit`](https://github.com/cygnus25/helpdesk-diagnostics-toolkit)** *(Public)* — Read-only Windows PowerShell endpoint diagnostics script and 5 Tier-1 ITIL/Service Desk SOP runbooks.
 
 ---
 
